@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP Data Bridge - AI Chat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <span class="logo-icon">🍌</span>
+            <span class="logo-text">MCP Bridge</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>LLM Providers</h3>
+          <div class="provider-list" id="providerList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>MCP Tools</h3>
+          <div class="tool-list">
+            <button class="tool-btn" onclick="openToolModal('database_query')">
+              <span class="tool-icon">🗄️</span>
+              Database Query
+            </button>
+            <button class="tool-btn" onclick="openToolModal('azure_data')">
+              <span class="tool-icon">☁️</span>
+              Azure Data
+            </button>
+            <button class="tool-btn" onclick="openToolModal('external_api')">
+              <span class="tool-icon">🌐</span>
+              External APIs
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="status-indicator">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Checking...</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <main class="chat-container">
+        <header class="chat-header">
+          <div class="chat-title">
+            <h1>AI Assistant</h1>
+            <span class="current-model" id="currentModel"
+              >Groq - Llama 3.3</span
+            >
+          </div>
+          <button class="clear-btn" onclick="clearChat()">
+            <span>🗑️</span> Clear Chat
+          </button>
+        </header>
+
+        <div class="messages-container" id="messagesContainer">
+          <div class="welcome-message">
+            <div class="welcome-icon">🤖</div>
+            <h2>ยินดีต้อนรับสู่ MCP Data Bridge</h2>
+            <p>
+              เลือก LLM provider และเริ่มสนทนา หรือใช้ MCP Tools เพื่อดึงข้อมูล
+            </p>
+            <div class="quick-actions">
+              <button onclick="sendQuickMessage('แนะนำตัวเองหน่อย')">
+                👋 แนะนำตัวเอง
+              </button>
+              <button
+                onclick="sendQuickMessage('ช่วยค้นหาข้อมูลพนักงานให้หน่อย')"
+              >
+                👥 ค้นหาพนักงาน
+              </button>
+              <button onclick="sendQuickMessage('สภาพอากาศวันนี้เป็นยังไง')">
+                🌤️ สภาพอากาศ
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-container">
+          <div class="input-wrapper">
+            <textarea
+              id="messageInput"
+              placeholder="พิมพ์ข้อความของคุณที่นี่..."
+              rows="1"
+              onkeydown="handleKeyDown(event)"
+            ></textarea>
+            <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+          </div>
+          <div class="input-footer">
+            <span>กด Enter เพื่อส่ง • Shift+Enter เพื่อขึ้นบรรทัดใหม่</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Tool Modal -->
+    <div class="modal-overlay" id="toolModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modalTitle">MCP Tool</h2>
+          <button class="modal-close" onclick="closeToolModal()">×</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Dynamic content -->
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeToolModal()">
+            Cancel
+          </button>
+          <button class="btn-primary" onclick="executeToolFromModal()">
+            Execute
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

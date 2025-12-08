@@ -1,0 +1,695 @@
+[dotenv] Set [36mCLAUDE_API_KEY[0m, [36mOPENAI_API_KEY[0m, [36mDEEPSEEK_API_KEY[0m, [36mGEMINI_API_KEY[0m, [36mMCP_AUTH_TOKEN[0m
+[dotenv] Loaded [33m.env[0m
+  [1m[35m (2.4ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='McpServer'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='McpServer'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-12-07 20:19:54.292835', '2025-12-07 20:19:54.292838') RETURNING "key" /*application='McpServer'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='McpServer'*/[0m
+Migrating to CreateEmployees (20251207201856)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[35mCREATE TABLE "employees" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "email" varchar, "department" varchar, "position" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='McpServer'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251207201856') RETURNING "version" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+Migrating to CreateBananaOffices (20251207201857)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[35m (1.4ms)[0m  [1m[35mCREATE TABLE "banana_offices" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "location" varchar, "contact" varchar, "description" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='McpServer'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251207201857') RETURNING "version" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+Migrating to CreateDocuments (20251207201858)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[35mCREATE TABLE "documents" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "title" varchar, "content" text, "category" varchar, "metadata" json, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='McpServer'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251207201858') RETURNING "version" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='McpServer'*/[0m
+[dotenv] Set [36mCLAUDE_API_KEY[0m, [36mOPENAI_API_KEY[0m, [36mDEEPSEEK_API_KEY[0m, [36mGEMINI_API_KEY[0m, [36mMCP_AUTH_TOKEN[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mCLAUDE_API_KEY[0m, [36mOPENAI_API_KEY[0m, [36mDEEPSEEK_API_KEY[0m, [36mGEMINI_API_KEY[0m, [36mMCP_AUTH_TOKEN[0m
+[dotenv] Loaded [33m.env[0m
+⚠️ FastMcp not loaded, MCP features disabled
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='McpServer'*/[0m
+  [1m[36mEmployee Load (0.4ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."email" = 'somchai@bananaoffice.com' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("name", "email", "department", "position", "created_at", "updated_at") VALUES ('Somchai Jaidee', 'somchai@bananaoffice.com', 'Engineering', 'Senior Developer', '2025-12-07 20:24:46.133023', '2025-12-07 20:24:46.133023') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (3.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."email" = 'pranee@bananaoffice.com' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Create (2.2ms)[0m  [1m[32mINSERT INTO "employees" ("name", "email", "department", "position", "created_at", "updated_at") VALUES ('Pranee Suksawat', 'pranee@bananaoffice.com', 'Engineering', 'Tech Lead', '2025-12-07 20:24:46.142315', '2025-12-07 20:24:46.142315') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."email" = 'wichai@bananaoffice.com' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Create (3.0ms)[0m  [1m[32mINSERT INTO "employees" ("name", "email", "department", "position", "created_at", "updated_at") VALUES ('Wichai Thongdee', 'wichai@bananaoffice.com', 'Marketing', 'Marketing Manager', '2025-12-07 20:24:46.152088', '2025-12-07 20:24:46.152088') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."email" = 'siriporn@bananaoffice.com' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Create (1.0ms)[0m  [1m[32mINSERT INTO "employees" ("name", "email", "department", "position", "created_at", "updated_at") VALUES ('Siriporn Kaewkla', 'siriporn@bananaoffice.com', 'HR', 'HR Director', '2025-12-07 20:24:46.168758', '2025-12-07 20:24:46.168758') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."email" = 'nattapong@bananaoffice.com' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Create (1.2ms)[0m  [1m[32mINSERT INTO "employees" ("name", "email", "department", "position", "created_at", "updated_at") VALUES ('Nattapong Sriwan', 'nattapong@bananaoffice.com', 'Finance', 'Financial Analyst', '2025-12-07 20:24:46.172921', '2025-12-07 20:24:46.172921') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."email" = 'kulthida@bananaoffice.com' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Create (0.9ms)[0m  [1m[32mINSERT INTO "employees" ("name", "email", "department", "position", "created_at", "updated_at") VALUES ('Kulthida Rattana', 'kulthida@bananaoffice.com', 'Engineering', 'DevOps Engineer', '2025-12-07 20:24:46.177234', '2025-12-07 20:24:46.177234') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."email" = 'piyawat@bananaoffice.com' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Create (1.5ms)[0m  [1m[32mINSERT INTO "employees" ("name", "email", "department", "position", "created_at", "updated_at") VALUES ('Piyawat Chonlawit', 'piyawat@bananaoffice.com', 'Sales', 'Sales Representative', '2025-12-07 20:24:46.180612', '2025-12-07 20:24:46.180612') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."email" = 'araya@bananaoffice.com' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Create (0.7ms)[0m  [1m[32mINSERT INTO "employees" ("name", "email", "department", "position", "created_at", "updated_at") VALUES ('Araya Pongpat', 'araya@bananaoffice.com', 'Engineering', 'Junior Developer', '2025-12-07 20:24:46.184397', '2025-12-07 20:24:46.184397') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mEmployee Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees" /*application='McpServer'*/[0m
+  [1m[36mBananaOffice Load (0.0ms)[0m  [1m[34mSELECT "banana_offices".* FROM "banana_offices" WHERE "banana_offices"."name" = 'Bangkok HQ' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mBananaOffice Create (0.1ms)[0m  [1m[32mINSERT INTO "banana_offices" ("name", "location", "contact", "description", "created_at", "updated_at") VALUES ('Bangkok HQ', 'Bangkok, Thailand', '+66-2-XXX-XXXX', 'Main headquarters in Bangkok', '2025-12-07 20:24:46.192441', '2025-12-07 20:24:46.192441') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mBananaOffice Load (0.1ms)[0m  [1m[34mSELECT "banana_offices".* FROM "banana_offices" WHERE "banana_offices"."name" = 'Chiang Mai Office' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mBananaOffice Create (0.8ms)[0m  [1m[32mINSERT INTO "banana_offices" ("name", "location", "contact", "description", "created_at", "updated_at") VALUES ('Chiang Mai Office', 'Chiang Mai, Thailand', '+66-53-XXX-XXX', 'Northern region office', '2025-12-07 20:24:46.195173', '2025-12-07 20:24:46.195173') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mBananaOffice Load (0.1ms)[0m  [1m[34mSELECT "banana_offices".* FROM "banana_offices" WHERE "banana_offices"."name" = 'Phuket Branch' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mBananaOffice Create (0.8ms)[0m  [1m[32mINSERT INTO "banana_offices" ("name", "location", "contact", "description", "created_at", "updated_at") VALUES ('Phuket Branch', 'Phuket, Thailand', '+66-76-XXX-XXX', 'Southern holiday resort branch', '2025-12-07 20:24:46.206909', '2025-12-07 20:24:46.206909') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mBananaOffice Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "banana_offices" /*application='McpServer'*/[0m
+  [1m[36mDocument Load (0.1ms)[0m  [1m[34mSELECT "documents".* FROM "documents" WHERE "documents"."title" = 'Company Policy 2024' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mDocument Create (0.1ms)[0m  [1m[32mINSERT INTO "documents" ("title", "content", "category", "metadata", "created_at", "updated_at") VALUES ('Company Policy 2024', 'This document outlines company policies...', 'policy', '{"version":"1.0","author":"HR"}', '2025-12-07 20:24:46.218061', '2025-12-07 20:24:46.218061') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mDocument Load (0.1ms)[0m  [1m[34mSELECT "documents".* FROM "documents" WHERE "documents"."title" = 'Employee Handbook' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mDocument Create (0.7ms)[0m  [1m[32mINSERT INTO "documents" ("title", "content", "category", "metadata", "created_at", "updated_at") VALUES ('Employee Handbook', 'Welcome to BananaOffice! This handbook...', 'handbook', '{"version":"2.3","author":"HR"}', '2025-12-07 20:24:46.221087', '2025-12-07 20:24:46.221087') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mDocument Load (0.1ms)[0m  [1m[34mSELECT "documents".* FROM "documents" WHERE "documents"."title" = 'Technical Guidelines' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mDocument Create (1.1ms)[0m  [1m[32mINSERT INTO "documents" ("title", "content", "category", "metadata", "created_at", "updated_at") VALUES ('Technical Guidelines', 'Code standards and best practices...', 'technical', '{"version":"1.5","author":"Engineering"}', '2025-12-07 20:24:46.224381', '2025-12-07 20:24:46.224381') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mDocument Load (0.2ms)[0m  [1m[34mSELECT "documents".* FROM "documents" WHERE "documents"."title" = 'Azure Integration Guide' LIMIT 1 /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mDocument Create (1.1ms)[0m  [1m[32mINSERT INTO "documents" ("title", "content", "category", "metadata", "created_at", "updated_at") VALUES ('Azure Integration Guide', 'How to integrate with Azure services...', 'technical', '{"version":"1.0","author":"DevOps"}', '2025-12-07 20:24:46.228725', '2025-12-07 20:24:46.228725') RETURNING "id" /*application='McpServer'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='McpServer'*/[0m
+  [1m[36mDocument Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "documents" /*application='McpServer'*/[0m
+[dotenv] Set [36mCLAUDE_API_KEY[0m, [36mOPENAI_API_KEY[0m, [36mDEEPSEEK_API_KEY[0m, [36mGEMINI_API_KEY[0m, [36mMCP_AUTH_TOKEN[0m
+[dotenv] Loaded [33m.env[0m
+⚠️ FastMcp not loaded, MCP features disabled
+Started GET "/" for ::1 at 2025-12-08 03:25:28 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='McpServer'*/[0m
+Started GET "/" for ::1 at 2025-12-08 03:25:29 +0700
+Started GET "/" for ::1 at 2025-12-08 03:25:41 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 03:25:41 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 16ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 2.1ms)
+
+
+Started GET "/" for ::1 at 2025-12-08 03:25:48 +0700
+Started POST "/api/v1/mcp/tools/database_query" for ::1 at 2025-12-08 03:25:48 +0700
+Processing by Api::V1::McpController#execute_tool as */*
+  Parameters: {"args"=>{"table"=>"employees", "filters"=>{"limit"=>3}}, "tool_name"=>"database_query", "mcp"=>{"args"=>{"table"=>"employees", "filters"=>{"limit"=>3}}}}
+Completed 500 Internal Server Error in 6ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.6ms)
+
+
+[dotenv] Set [36mCLAUDE_API_KEY[0m, [36mOPENAI_API_KEY[0m, [36mDEEPSEEK_API_KEY[0m, [36mGEMINI_API_KEY[0m, [36mMCP_AUTH_TOKEN[0m
+[dotenv] Loaded [33m.env[0m
+⚠️ FastMcp not loaded, MCP features disabled
+Started POST "/api/v1/mcp/tools/database_query" for ::1 at 2025-12-08 03:27:33 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='McpServer'*/[0m
+Processing by Api::V1::McpController#execute_tool as */*
+  Parameters: {"args"=>{"table"=>"employees", "filters"=>{"limit"=>3}}, "tool_name"=>"database_query", "mcp"=>{"args"=>{"table"=>"employees", "filters"=>{"limit"=>3}}}}
+Completed 500 Internal Server Error in 6ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/mcp/tools/azure_data" for ::1 at 2025-12-08 03:27:36 +0700
+Processing by Api::V1::McpController#execute_tool as */*
+  Parameters: {"args"=>{"service"=>"blob", "operation"=>"list"}, "tool_name"=>"azure_data", "mcp"=>{"args"=>{"service"=>"blob", "operation"=>"list"}}}
+Completed 500 Internal Server Error in 2ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/mcp/tools/external_api" for ::1 at 2025-12-08 03:27:37 +0700
+Processing by Api::V1::McpController#execute_tool as */*
+  Parameters: {"args"=>{"api_name"=>"weather", "params"=>{"location"=>"Bangkok"}}, "tool_name"=>"external_api", "mcp"=>{"args"=>{"api_name"=>"weather", "params"=>{"location"=>"Bangkok"}}}}
+Completed 500 Internal Server Error in 2ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/mcp/tools/database_query" for ::1 at 2025-12-08 03:28:08 +0700
+Processing by Api::V1::McpController#execute_tool as */*
+  Parameters: {"args"=>{"table"=>"employees", "filters"=>{"limit"=>3}}, "tool_name"=>"database_query", "mcp"=>{"args"=>{"table"=>"employees", "filters"=>{"limit"=>3}}}}
+  [1m[36mEmployee Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM (SELECT 1 AS one FROM "employees" LIMIT 3) AS subquery_for_count /*action='execute_tool',application='McpServer',controller='mcp'*/[0m
+  ↳ app/tools/database_query_tool.rb:26:in `call'
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" LIMIT 3 /*action='execute_tool',application='McpServer',controller='mcp'*/[0m
+  ↳ app/tools/database_query_tool.rb:27:in `call'
+Completed 200 OK in 35ms (Views: 0.1ms | ActiveRecord: 1.6ms (2 queries, 0 cached) | GC: 16.8ms)
+
+
+Started POST "/api/v1/mcp/tools/azure_data" for ::1 at 2025-12-08 03:28:21 +0700
+Processing by Api::V1::McpController#execute_tool as */*
+  Parameters: {"args"=>{"service"=>"blob", "operation"=>"list"}, "tool_name"=>"azure_data", "mcp"=>{"args"=>{"service"=>"blob", "operation"=>"list"}}}
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/mcp/tools/external_api" for ::1 at 2025-12-08 03:28:25 +0700
+Processing by Api::V1::McpController#execute_tool as */*
+  Parameters: {"args"=>{"api_name"=>"weather", "params"=>{"location"=>"Bangkok"}}, "tool_name"=>"external_api", "mcp"=>{"args"=>{"api_name"=>"weather", "params"=>{"location"=>"Bangkok"}}}}
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2025-12-08 03:28:28 +0700
+[dotenv] Set [36mCLAUDE_API_KEY[0m, [36mOPENAI_API_KEY[0m, [36mDEEPSEEK_API_KEY[0m, [36mGEMINI_API_KEY[0m, [36mGROQ_API_KEY[0m, [36mMCP_AUTH_TOKEN[0m
+[dotenv] Loaded [33m.env[0m
+⚠️ FastMcp not loaded, MCP features disabled
+[dotenv] Set [36mCLAUDE_API_KEY[0m, [36mOPENAI_API_KEY[0m, [36mDEEPSEEK_API_KEY[0m, [36mGEMINI_API_KEY[0m, [36mGROQ_API_KEY[0m, [36mMCP_AUTH_TOKEN[0m
+[dotenv] Loaded [33m.env[0m
+⚠️ FastMcp not loaded, MCP features disabled
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 03:33:41 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='McpServer'*/[0m
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 12ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/llm/chat" for ::1 at 2025-12-08 03:33:42 +0700
+Processing by Api::V1::LlmController#chat as */*
+  Parameters: {"provider"=>"groq", "messages"=>[{"role"=>"user", "content"=>"สวัสดี ตอบสั้นๆ ว่าคุณคือใคร"}], "llm"=>{"provider"=>"groq", "messages"=>[{"role"=>"user", "content"=>"สวัสดี ตอบสั้นๆ ว่าคุณคือใคร"}]}}
+Completed 200 OK in 421ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2025-12-08 03:33:44 +0700
+[dotenv] Set [36mCLAUDE_API_KEY[0m, [36mOPENAI_API_KEY[0m, [36mDEEPSEEK_API_KEY[0m, [36mGEMINI_API_KEY[0m, [36mGROQ_API_KEY[0m, [36mMCP_AUTH_TOKEN[0m
+[dotenv] Loaded [33m.env[0m
+⚠️ FastMcp not loaded, MCP features disabled
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 03:39:18 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 03:39:18 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='McpServer'*/[0m
+Processing by Api::V1::McpController#status as */*
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 12ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Completed 200 OK in 12ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/llm/chat" for ::1 at 2025-12-08 03:39:30 +0700
+Processing by Api::V1::LlmController#chat as */*
+  Parameters: {"provider"=>"groq", "messages"=>[{"role"=>"user", "content"=>"สวัสดี"}], "llm"=>{"provider"=>"groq", "messages"=>[{"role"=>"user", "content"=>"สวัสดี"}]}}
+Completed 200 OK in 301ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/llm/chat" for ::1 at 2025-12-08 03:39:37 +0700
+Processing by Api::V1::LlmController#chat as */*
+  Parameters: {"provider"=>"groq", "messages"=>[{"role"=>"user", "content"=>"สวัสดี"}, {"role"=>"assistant", "content"=>"สวัสดีครับ/ค่ะ สวัสดี"}, {"role"=>"user", "content"=>"เป็นไงบ้าง"}], "llm"=>{"provider"=>"groq", "messages"=>[{"role"=>"user", "content"=>"สวัสดี"}, {"role"=>"assistant", "content"=>"สวัสดีครับ/ค่ะ สวัสดี"}, {"role"=>"user", "content"=>"เป็นไงบ้าง"}]}}
+Completed 200 OK in 379ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 03:39:47 +0700
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 03:39:47 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 03:40:16 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 03:40:16 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.3ms)
+
+
+[dotenv] Set [36mCLAUDE_API_KEY[0m, [36mOPENAI_API_KEY[0m, [36mDEEPSEEK_API_KEY[0m, [36mGEMINI_API_KEY[0m, [36mGROQ_API_KEY[0m, [36mMCP_AUTH_TOKEN[0m
+[dotenv] Loaded [33m.env[0m
+⚠️ FastMcp not loaded, MCP features disabled
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:50:47 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:50:47 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='McpServer'*/[0m
+Processing by Api::V1::LlmController#providers as */*
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 14ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Completed 200 OK in 13ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:51:15 +0700
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:51:15 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:51:24 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:51:24 +0700
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:51:24 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 11ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 10.0ms)
+
+
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:51:24 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:51:46 +0700
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:51:46 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.5ms)
+
+
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:52:16 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:52:16 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.3ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:52:22 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:52:22 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.9ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:52:22 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:52:22 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:52:47 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:52:47 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:53:17 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:53:17 +0700
+Processing by Api::V1::McpController#status as */*
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:53:22 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:53:22 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:53:22 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:53:22 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:53:47 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:53:47 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:54:18 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:54:18 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:54:23 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:54:23 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:54:23 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 11ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 10.2ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:54:23 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:55:17 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:55:17 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:55:21 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:55:21 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:55:21 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:55:21 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:56:18 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:56:18 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:56:22 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:56:22 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:56:22 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 6ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 5.3ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:56:22 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:57:20 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:57:20 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:57:23 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:57:23 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:57:23 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:57:23 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:57:47 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:57:47 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:57:48 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:57:48 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:58:15 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:58:15 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.2ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:58:15 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:58:15 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:58:23 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:58:23 +0700
+Processing by Api::V1::LlmController#providers as */*
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:58:45 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:58:45 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:59:16 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:59:16 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:59:17 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:59:17 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:59:22 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:59:22 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 09:59:47 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 09:59:47 +0700
+Processing by Api::V1::LlmController#providers as */*
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+
+
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:00:17 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:00:17 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:00:19 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:00:19 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:00:23 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.5ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:00:23 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:00:47 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:00:47 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:01:18 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:01:18 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:01:21 +0700
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:01:21 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:01:23 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:01:23 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:01:45 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:01:45 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:02:16 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:02:16 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:02:19 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:02:19 +0700
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:02:21 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:02:21 +0700
+Processing by Api::V1::LlmController#providers as */*
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/api/v1/llm/providers" for ::1 at 2025-12-08 10:02:46 +0700
+Started GET "/api/v1/mcp/status" for ::1 at 2025-12-08 10:02:46 +0700
+Processing by Api::V1::LlmController#providers as */*
+Completed 200 OK in 1ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+
+
+Processing by Api::V1::McpController#status as */*
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+

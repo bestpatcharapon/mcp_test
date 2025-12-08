@@ -1,0 +1,12 @@
+class CreateDocuments < ActiveRecord::Migration[8.1]
+  def change
+    create_table :documents do |t|
+      t.string :title
+      t.text :content
+      t.string :category
+      t.json :metadata
+
+      t.timestamps
+    end
+  end
+end
