@@ -19,6 +19,7 @@ if defined?(FastMcp)
     Rails.application.config.after_initialize do
       config.register_tool(DatabaseQueryTool) if defined?(DatabaseQueryTool)
       config.register_tool(AzureDataTool) if defined?(AzureDataTool)
+      config.register_tool(AzureDevopsTool) if defined?(AzureDevopsTool)
       config.register_tool(ExternalApiTool) if defined?(ExternalApiTool)
 
       # Register MCP Resources

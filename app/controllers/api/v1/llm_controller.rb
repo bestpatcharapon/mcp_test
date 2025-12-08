@@ -5,8 +5,9 @@ class Api::V1::LlmController < ApplicationController
   # POST /api/v1/llm/chat
   # Chat with selected LLM provider
   def chat
-    provider = params[:provider] || 'claude'
+    provider = params[:provider] || 'groq'  # Groq works best
     messages = params[:messages] || []
+    use_tools = params.fetch(:use_tools, true)  # Enable tools by default
 
     if messages.empty?
       return render json: { error: "Messages are required" }, status: :bad_request
@@ -18,7 +19,13 @@ class Api::V1::LlmController < ApplicationController
       return render json: { error: "Provider '#{provider}' not available" }, status: :service_unavailable
     end
 
-    result = service.chat(messages, **chat_options)
+    # Use chat_with_tools if enabled, otherwise regular chat
+    result = if use_tools
+      service.chat_with_tools(messages, **chat_options)
+    else
+      service.chat(messages, **chat_options)
+    end
+    
     render json: result
   end
 
