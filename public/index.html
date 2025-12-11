@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MCP Data Bridge - AI Chat</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -31,6 +31,10 @@
         <div class="sidebar-section">
           <h3>MCP Tools</h3>
           <div class="tool-list">
+            <button class="tool-btn" onclick="openToolModal('azure_devops')">
+              <span class="tool-icon">🚀</span>
+              Azure DevOps
+            </button>
             <button class="tool-btn" onclick="openToolModal('database_query')">
               <span class="tool-icon">🗄️</span>
               Database Query
@@ -140,6 +144,7 @@
       </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="/app.js"></script>
   </body>
 </html>

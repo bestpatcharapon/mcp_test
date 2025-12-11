@@ -24,8 +24,7 @@
 }
 
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg-dark);
+  font-family: "Kanit", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;  background: var(--bg-dark);
   color: var(--text-primary);
   min-height: 100vh;
 }

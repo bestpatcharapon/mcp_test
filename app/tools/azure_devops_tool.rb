@@ -162,8 +162,18 @@ class AzureDevopsTool < ApplicationTool
 
   def list_teams(project_name)
     return { error: "Project name required" } unless project_name
+    
+    # Try fetching teams
     data = api_request("#{base_url}/_apis/projects/#{encode_path(project_name)}/teams")
-    return data if data[:error]
+    
+    # If project not found or error, return empty list instead of hard error to allow LLM to retry
+    if data[:error]
+      return { 
+        count: 0, 
+        teams: [], 
+        message: "Could not fetch teams for project '#{project_name}'. Error: #{data[:message]}" 
+      }
+    end
     
     {
       count: data['count'],

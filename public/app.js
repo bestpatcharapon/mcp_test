@@ -58,7 +58,7 @@ function getProviderDisplayName(name) {
     chatgpt: "ChatGPT",
     deepseek: "Deepseek",
     gemini: "Gemini",
-    groq: "Groq (Llama 3.3)",
+    groq: "Groq (Llama 3.1)",
   };
   return names[name] || name;
 }
@@ -194,27 +194,16 @@ function addMessage(role, content) {
 
 // Format content with code blocks
 function formatContent(content) {
-  // Escape HTML
-  let formatted = content
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  // Configure marked if needed (optional)
+  // marked.setOptions({ ... });
 
-  // Convert code blocks
-  formatted = formatted.replace(
-    /```(\w*)\n([\s\S]*?)```/g,
-    (match, lang, code) => {
-      return `<pre><code class="language-${lang}">${code.trim()}</code></pre>`;
-    }
-  );
-
-  // Convert inline code
-  formatted = formatted.replace(/`([^`]+)`/g, "<code>$1</code>");
-
-  // Convert newlines
-  formatted = formatted.replace(/\n/g, "<br>");
-
-  return formatted;
+  // Use marked to parse Markdown
+  try {
+    return marked.parse(content);
+  } catch (e) {
+    console.error("Markdown parsing error:", e);
+    return content;
+  }
 }
 
 // Typing indicator
@@ -270,6 +259,28 @@ function openToolModal(toolName) {
   const body = document.getElementById("modalBody");
 
   const toolConfigs = {
+    azure_devops: {
+      title: "🚀 Azure DevOps",
+      fields: `
+        <div class="form-group">
+          <label>Operation</label>
+          <select id="toolOp">
+            <option value="list_projects">List Projects</option>
+            <option value="get_current_sprint">Current Sprint</option>
+            <option value="list_work_items">List Work Items</option>
+            <option value="list_repositories">List Repos</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Project (Optional)</label>
+          <input type="text" id="toolProject" placeholder="Banana Test Engineer">
+        </div>
+        <div class="form-group">
+          <label>Assignee (for Work Items)</label>
+          <input type="text" id="toolAssignee" placeholder="e.g., Patcharapon">
+        </div>
+      `,
+    },
     database_query: {
       title: "🗄️ Database Query",
       fields: `
@@ -359,6 +370,18 @@ async function executeToolFromModal() {
       };
       const dept = document.getElementById("toolDepartment").value.trim();
       if (dept) args.filters.department = dept;
+      break;
+
+    case "azure_devops":
+      args = {
+        operation: document.getElementById("toolOp").value,
+      };
+
+      const project = document.getElementById("toolProject").value.trim();
+      if (project) args.project = project;
+
+      const assignee = document.getElementById("toolAssignee").value.trim();
+      if (assignee) args.assigned_to = assignee;
       break;
 
     case "azure_data":

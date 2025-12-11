@@ -1,0 +1,27 @@
+[
+  {
+    "first_name": "John",
+    "email": "john@banana.com",
+    "role": "DevOps"
+  },
+  {
+    "first_name": "John",
+    "email": "john@banana.com",
+    "role": "DevOps"
+  },
+  {
+    "first_name": "John",
+    "email": "john.doe@software.com",
+    "role": "DevOps"
+  },
+  {
+    "first_name": "John",
+    "email": "john@banana.com",
+    "role": "DevOps"
+  },
+  {
+    "first_name": "John",
+    "email": "john@software.com",
+    "role": "DevOps"
+  }
+]

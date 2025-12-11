@@ -52,6 +52,17 @@ class DatabaseQueryTool < ApplicationTool
     query = query.where("email LIKE ?", "%#{filters[:email]}%") if filters[:email]
     query = query.where(department: filters[:department]) if filters[:department]
     query = query.where(category: filters[:category]) if filters[:category]
+    
+    # HR-specific filters
+    query = query.where(position: filters[:position]) if filters[:position]
+    query = query.where("salary >= ?", filters[:salary_min]) if filters[:salary_min]
+    query = query.where("salary <= ?", filters[:salary_max]) if filters[:salary_max]
+    query = query.where(performance_score: filters[:performance_score]) if filters[:performance_score]
+    query = query.where(employment_status: filters[:employment_status]) if filters[:employment_status]
+    query = query.where("age >= ?", filters[:age_min]) if filters[:age_min]
+    query = query.where("age <= ?", filters[:age_max]) if filters[:age_max]
+    query = query.where(gender: filters[:gender]) if filters[:gender]
+    
     query = query.limit(filters[:limit] || 100)
 
     query

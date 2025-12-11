@@ -99,26 +99,38 @@ class ToolRegistry
           },
           work_item_type: {
             type: "string",
-            description: "Filter by type: User Story, Task, Bug, Feature"
-          },
-          assigned_to: {
-            type: "string",
-            description: "Filter work items by assignee name (e.g., 'Aunyamanee', 'Patcharapon')"
+            description: "Filter by type: User Story, Task, Bug, Feature",
+            enum: ["User Story", "Task", "Bug", "Feature"]
           }
         }
         required = ["operation"]
       when 'DatabaseQueryTool'
         properties = {
-          query_type: {
+          table: {
             type: "string",
-            description: "Type of query to execute"
+            description: "Table to query: employees (322 records with salary, performance data), banana_offices, documents",
+            enum: %w[employees banana_offices documents]
           },
-          table_name: {
-            type: "string",
-            description: "Table name to query"
+          filters: {
+            type: "object",
+            description: "Filter conditions",
+            properties: {
+              email: { type: "string", description: "Filter by email address" },
+              name: { type: "string", description: "Filter by name (partial match)" },
+              department: { type: "string", description: "Filter by department: Engineering, Sales, Marketing, HR, Finance, Operations, Customer Service, IT, Legal, Executive" },
+              position: { type: "string", description: "Filter by job position/title" },
+              salary_min: { type: "integer", description: "Minimum salary filter" },
+              salary_max: { type: "integer", description: "Maximum salary filter" },
+              performance_score: { type: "string", description: "Filter by performance: Exceeds Expectations, Meets Expectations, Needs Improvement, PIP" },
+              employment_status: { type: "string", description: "Filter by status: Active, On Leave, Terminated, Resigned" },
+              age_min: { type: "integer", description: "Minimum age filter" },
+              age_max: { type: "integer", description: "Maximum age filter" },
+              gender: { type: "string", description: "Filter by gender: Male, Female, Non-Binary" },
+              limit: { type: "integer", description: "Max results (default 100)" }
+            }
           }
         }
-        required = ["query_type"]
+        required = ["table"]
       else
         # Default minimal parameters
         properties = {
