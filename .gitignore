@@ -1,4 +1,10 @@
 
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
 # Playwright
 node_modules/
 /test-results/
